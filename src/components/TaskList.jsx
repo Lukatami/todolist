@@ -26,30 +26,35 @@ function TaskList({ tasks, onUpdateTask, onDeleteTask }) {
     <div className="taskList">
       {tasks.map((task) => (
         <div className="taskItem" key={task.id}>
-          <input
-            type="checkbox"
-            checked={task.completed}
-            onChange={(e) => handleCheckboxChange(task.id, e.target.checked)}
-          />
-          {editingTask === task.id ? (
-            <Input
-              value={editText}
-              onChange={(e) => setEditText(e.target.value)}
+          <div className="taskContent">
+            <input
+              type="checkbox"
+              checked={task.completed}
+              onChange={(e) => handleCheckboxChange(task.id, e.target.checked)}
+              disabled={editingTask === task.id}
             />
-          ) : (
-            <>{task.text}</>
-          )}
+            {editingTask === task.id ? (
+              <Input
+                value={editText}
+                onChange={(e) => setEditText(e.target.value)}
+              />
+            ) : (
+              <div className="taskText">{task.text}</div>
+            )}
+          </div>
           <div className="taskActions">
             {editingTask === task.id ? (
               <Button btnName="Save" onClick={() => handleSave(task.id)} />
             ) : (
-              <Button btnName="Edit" onClick={() => handleEdit(task)} />
+              <>
+                <Button btnName="Edit" onClick={() => handleEdit(task)} />
+                <Button
+                  btnName="Delete"
+                  onClick={() => onDeleteTask(task.id)}
+                  disabled={!task.completed}
+                />
+              </>
             )}
-            <Button
-              btnName="Delete"
-              onClick={() => onDeleteTask(task.id)}
-              disabled={!task.completed}
-            />
           </div>
         </div>
       ))}

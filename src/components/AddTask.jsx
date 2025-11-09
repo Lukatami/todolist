@@ -26,7 +26,9 @@ function AddTask({ onAddTask }) {
   return (
     <form className="addTask" onSubmit={handleSubmit}>
       <Input value={task} onChange={handleInputChange} />
-      <Button btnName="Add" type="submit" />
+      <div className="action">
+        <Button btnName="Add" type="submit" />
+      </div>
     </form>
   );
 }
