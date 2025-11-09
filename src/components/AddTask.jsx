@@ -2,14 +2,21 @@ import { useState } from "react";
 import Input from "./Input";
 import Button from "./Button";
 
-function AddTask({onAddTask}) {
+function AddTask({ onAddTask }) {
   const [task, setTask] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!task.trim()) return;
 
-    onAddTask({})
+    onAddTask({
+      id: Date.now(),
+      text: task.trim(),
+      completed: false,
+      isEditing: false,
+    });
+
+    setTask("");
   };
 
   const handleInputChange = (e) => {
