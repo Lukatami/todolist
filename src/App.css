@@ -81,3 +81,10 @@ button {
   border: 0;
   box-shadow: 1px 1px 1px rgb(219, 225, 171);
 }
+
+.taskItem input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
