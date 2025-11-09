@@ -5,22 +5,33 @@ import Button from "./Button";
 function TaskList({ tasks, onUpdateTask, onDeleteTask }) {
   const [editingTask, setEditingTask] = useState(null);
   const [editText, setEditText] = useState("");
+  const [originalText, setOriginalText] = useState("");
 
   const handleEdit = (task) => {
     setEditingTask(task.id);
     setEditText(task.text);
+    setOriginalText(task.text);
   };
 
   const handleSave = (taskId) => {
     if (!editText.trim()) return;
-    onUpdateTask(taskId, { text: editText.trim(), isEditing: false });
+    onUpdateTask(taskId, { text: editText.trim() });
     setEditingTask(null);
     setEditText("");
+    setOriginalText("");
+  };
+
+  const handleCancel = () => {
+    setEditingTask(null);
+    setEditText("");
+    setOriginalText("");
   };
 
   const handleCheckboxChange = (taskId, completed) => {
     onUpdateTask(taskId, { completed });
   };
+
+  const hasChanges = editText !== originalText;
 
   return (
     <div className="taskList">
@@ -44,7 +55,13 @@ function TaskList({ tasks, onUpdateTask, onDeleteTask }) {
           </div>
           <div className="taskActions">
             {editingTask === task.id ? (
-              <Button btnName="Save" onClick={() => handleSave(task.id)} />
+              <>
+                {hasChanges ? (
+                  <Button btnName="Save" onClick={() => handleSave(task.id)} />
+                ) : (
+                  <Button btnName="Cancel" onClick={handleCancel} />
+                )}
+              </>
             ) : (
               <>
                 <Button btnName="Edit" onClick={() => handleEdit(task)} />

@@ -9,6 +9,8 @@ function Button({ btnName, onClick, type = "button", disabled = false }) {
         return { backgroundColor: "grey", color: "white" };
       case "edit":
         return { backgroundColor: "grey", color: "white" };
+      case "cancel":
+        return { backgroundColor: "grey", color: "white" };
       case "delete":
         return {
           backgroundColor: disabled ? "#cccccc" : "grey",
