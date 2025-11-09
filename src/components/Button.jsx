@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 function Button({ btnName, onClick, type = "button", disabled = false }) {
   const getButtonStyle = () => {
     switch (btnName.toLowerCase()) {
