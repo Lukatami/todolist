@@ -1,17 +1,17 @@
 import { useState } from "react";
 
-function Button({ btnName, onClick, type = "button", disabled = "false" }) {
+function Button({ btnName, onClick, type = "button", disabled = false }) {
   const getButtonStyle = () => {
     switch (btnName.toLowerCase()) {
       case "add":
-        return { backgroundColor: "default", color: "white" };
+        return { backgroundColor: "grey", color: "white" };
       case "save":
-        return { backgroundColor: "default", color: "white" };
+        return { backgroundColor: "grey", color: "white" };
       case "edit":
-        return { backgroundColor: "default", color: "white" };
+        return { backgroundColor: "grey", color: "white" };
       case "delete":
         return {
-          backgroundColor: disabled ? "#cccccc" : "default",
+          backgroundColor: disabled ? "#cccccc" : "grey",
           color: "white",
           cursor: disabled ? "not-allowed" : "pointer",
         };
